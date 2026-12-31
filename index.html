@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10101a"><title>Animotion Studio</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#"><span class="mark">A</span>animotion <span class="muted-brand">studio</span></a>
+ <div class="top-actions"><span id="saveStatus">Local project</span><button class="btn ghost" id="projectsBtn">My projects</button><button class="btn ghost" id="accountBtn">Sign in</button><button class="btn primary" id="saveBtn">Save project</button></div>
+</header>
+<main class="workspace">
+ <aside class="tools">
+  <div class="eyebrow">TOOLS</div>
+  <button class="tool active" data-tool="brush"><b>✎</b><small>Brush</small></button>
+  <button class="tool" data-tool="eraser"><b>◩</b><small>Eraser</small></button>
+  <button class="tool" data-tool="fill"><b>▧</b><small>Fill</small></button>
+  <button class="tool" data-tool="picker"><b>⌖</b><small>Pick</small></button>
+  <hr><label class="eyebrow">COLOR</label><input id="color" type="color" value="#9b83ff">
+  <label class="eyebrow range-label">BRUSH SIZE <span id="sizeText">6</span></label><input id="size" type="range" min="1" max="48" value="6">
+  <button class="tool" id="undo"><b>↶</b><small>Undo</small></button><button class="tool" id="clear"><b>⌫</b><small>Clear</small></button>
+ </aside>
+ <section class="editor">
+  <div class="editorbar"><input id="title" value="Untitled animation" maxlength="80" aria-label="Project title"><div><button class="subtle" id="onion">◉ Onion skin</button><button class="subtle" id="grid">▦ Grid</button></div></div>
+  <div class="stage" id="stage"><div class="canvasbox" id="canvasbox"><canvas id="onionCanvas" width="640" height="400"></canvas><canvas id="canvas" width="640" height="400"></canvas><div id="gridLayer"></div></div><p>Draw directly on the canvas · Add frames below</p></div>
+  <section class="timeline">
+   <div class="timeline-head"><div class="eyebrow">TIMELINE <span id="frameCount">1 FRAME</span></div><div class="frame-actions"><button class="subtle" id="add">＋ Add frame</button><button class="subtle" id="duplicate">▣ Duplicate</button><button class="subtle danger" id="remove">Delete</button></div></div>
+   <div class="frames" id="frames"></div>
+   <div class="playbar"><button class="play" id="first">|◀</button><button class="play" id="prev">◀</button><button class="play mainplay" id="play">▶</button><button class="play" id="next">▶|</button><label>FPS <input id="fps" type="number" min="1" max="24" value="8"></label><span id="duration">0.13s / frame</span><span class="grow"></span><button class="btn export" id="export">Export WebM</button></div>
+  </section>
+ </section>
+ <aside class="properties">
+  <div class="eyebrow">PROJECT</div>
+  <div class="card"><label>CANVAS SIZE</label><div class="dimensions"><input id="width" type="number" value="640" min="64" max="1280"><span>×</span><input id="height" type="number" value="400" min="64" max="1280"></div><button class="btn full" id="resize">Apply size</button></div>
+  <div class="card"><label>BACKGROUND</label><div class="bgrow"><input id="background" type="color" value="#ffffff">Canvas background</div></div>
+  <div class="card"><label>PLAYBACK</label><p>Frames <b id="statFrames">1</b></p><p>Frame rate <b id="statFps">8 FPS</b></p><p>Duration <b id="statDuration">0.13 sec</b></p></div>
+  <div class="tip"><b>✦ QUICK TIP</b><p>Onion skin shows the previous frame faintly underneath your current frame. Great for smooth movement!</p></div>
+ </aside>
+</main>
+<div class="toast" id="toast"></div>
+<div class="overlay hidden" id="authModal"><div class="modal"><button class="close" data-close="authModal">×</button><div class="mark large">A</div><h2 id="authHeading">Welcome back</h2><p class="muted">Sign in to save your animations online.</p><form id="authForm"><label>Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="At least 8 characters"><button class="btn primary full" id="authSubmit">Sign in</button></form><button class="link" id="switchAuth">Create an account</button><p class="error" id="authError"></p></div></div>
+<div class="overlay hidden" id="projectsModal"><div class="modal wide"><button class="close" data-close="projectsModal">×</button><h2>Your projects</h2><p class="muted">Animations saved to your Turso account.</p><div id="projectList" class="project-list"></div></div></div>
+<script src="/app.js"></script>
+</body></html>
